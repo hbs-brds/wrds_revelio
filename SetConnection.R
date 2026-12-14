@@ -15,16 +15,15 @@ library(RPostgres)
 library(glue)
 library(readr)
 library(openxlsx)
+library(getPass)
 
+library(rstudioapi)
 
 # ---- Log into WRDS ----
-## Load Passwords from text file 
-# Read the file
-creds <- read.csv(r"(LogOn/Credentials.csv)", stringsAsFactors = FALSE)
-username <- creds$username[1]
-password <- creds$password[1]
-
-##Note: your file should contain two columns, username and password.  The first row should be your user name and password.
+# Prompt User for username/pass
+username <- showPrompt(title = "Login", message = "Username:", default = "")
+password <- askForPassword("Password:")
+showDialog(title = "Notice", message = "Click OK then check DUO for 2-factor authentication.")
 
 
 # Log On
@@ -33,8 +32,8 @@ wrds <- dbConnect(Postgres(),
                   port=9737,
                   dbname='wrds',
                   sslmode='require',
-                  user= creds$username[1],  
-                  password=creds$password[1]) 
+                  user= username,  
+                  password=password) 
 
 
 
