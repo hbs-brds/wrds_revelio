@@ -16,7 +16,6 @@ library(glue)
 library(readr)
 library(openxlsx)
 library(getPass)
-
 library(rstudioapi)
 
 # ---- Log into WRDS ----
@@ -35,5 +34,5 @@ wrds <- dbConnect(Postgres(),
                   user= username,  
                   password=password) 
 
-
+rm(password) #Removes password from Global environment
 
